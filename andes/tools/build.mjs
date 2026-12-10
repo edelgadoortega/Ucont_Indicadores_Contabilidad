@@ -1,0 +1,10 @@
+import {cp,mkdir,rm,readFile,writeFile} from 'node:fs/promises';
+const root=new URL('../',import.meta.url);const dist=new URL('dist/',root);
+await rm(dist,{recursive:true,force:true});await mkdir(dist,{recursive:true});await cp(new URL('public/',root),dist,{recursive:true});
+const read=name=>readFile(new URL('public/'+name,root),'utf8');
+const [template,css,caseHTML,...modules]=await Promise.all(['index.html','style.css','cuaderno.html','data.mjs','engine.mjs','report.mjs','app.mjs'].map(read));
+let code=modules.map(s=>s.replace(/^import .*$/gm,'').replace(/^export /gm,'')).join('\n');
+code=code.replace('const labels=', 'const e=escapeHTML;\nconst labels=');
+code=code.replace(/try\{const response=await fetch\('cuaderno.html'\);[^\n]+/,`$('#case-content').innerHTML=${JSON.stringify(caseHTML)};`);
+const html=template.replace('<link rel="stylesheet" href="style.css">',`<style>${css}</style>`).replace('<script type="module" src="app.mjs"></script>',`<script type="module">${code.replaceAll('</script','<\\/script')}</script>`);
+await writeFile(new URL('index.html',dist),html);console.log('Construcción lista: dist/index.html autónomo, sin red ni instalación. dist/ solo contiene la aplicación del alumnado.');

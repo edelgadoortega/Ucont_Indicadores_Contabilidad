@@ -1,0 +1,65 @@
+[
+  [
+    {
+      "id": "identity",
+      "label": "Misión y visión útiles para decidir",
+      "max": 4
+    },
+    {
+      "id": "values",
+      "label": "Tres valores observables y aplicación al dilema",
+      "max": 4
+    }
+  ],
+  [
+    {
+      "id": "problem",
+      "label": "Integra evidencias en un problema y reconoce un límite",
+      "max": 4
+    }
+  ],
+  [
+    {
+      "id": "objectives",
+      "label": "Calidad de los cuatro objetivos",
+      "max": 1
+    },
+    {
+      "id": "comparison",
+      "label": "Comparación argumentada de A y B",
+      "max": 1
+    }
+  ],
+  [
+    {
+      "id": "argument",
+      "label": "Argumento con evidencias y beneficio",
+      "max": 3
+    },
+    {
+      "id": "reconsider",
+      "label": "Condición para reconsiderar",
+      "max": 2
+    }
+  ],
+  [
+    {
+      "id": "commitments",
+      "label": "Coherencia y viabilidad de los dos compromisos",
+      "max": 3
+    }
+  ],
+  [
+    {
+      "id": "learning",
+      "label": "Justifica la revisión y el vínculo entre dos objetivos",
+      "max": 4
+    },
+    {
+      "id": "exit",
+      "label": "Salida individual basada en evidencia",
+      "max": 4,
+      "individual": true
+    }
+  ]
+]
